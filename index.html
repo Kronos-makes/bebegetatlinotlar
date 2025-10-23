@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bebeğe Tatlı Notlar</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffd9e6; /* Hafif pembe pastel */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            padding: 20px;
+        }
+        .message-box {
+            background-color: rgba(255, 255, 255, 0.88);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            max-width: 500px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #e91e63;
+        }
+        p {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+        img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="message-box">
+        <h1>Bebeğe Tatlı Notlar</h1>
+        <img id="foto" src="" alt="Fotoğraf" style="display:none;">
+        <p id="mesaj">...</p>
+    </div>
+
+    <script>
+        // Mesaj ve fotoğraf listesi
+        const mesajlar = {
+            "1": {
+                text: "Aşkım seni çooook seviyorum ❤️",
+                foto: "https://i.imgur.com/OPQ0aNf.jpeg" // örnek link, istediğinle değiştir
+            },
+            "2": {
+                text: "Aşkım bu siteyi senin için yaptım 💓",
+                foto: "https://i.imgur.com/ZfWm3qR.jpeg"
+            },
+            "3": {
+                text: "Aşkım bu bir deneme mesajı 💌",
+                foto: "https://i.imgur.com/3L7Gv7r.jpeg"
+            }
+        };
+
+        // URL'den mesaj numarasını al
+        const params = new URLSearchParams(window.location.search);
+        const mesajNo = params.get('mesaj') || "1";
+
+        // Alanları doldur
+        const mesajAlani = document.getElementById('mesaj');
+        const fotoAlani = document.getElementById('foto');
+
+        if (mesajlar[mesajNo]) {
+            mesajAlani.textContent = mesajlar[mesajNo].text;
+            if (mesajlar[mesajNo].foto) {
+                fotoAlani.src = mesajlar[mesajNo].foto;
+                fotoAlani.style.display = "block";
+            }
+        } else {
+            mesajAlani.textContent = "Mesaj bulunamadı 😢";
+        }
+    </script>
+</body>
+</html>
